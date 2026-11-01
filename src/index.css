@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-slate-50 text-slate-800 antialiased}
+.glass{@apply bg-white/70 backdrop-blur border border-white/60 shadow-lg shadow-emerald-900/5 rounded-2xl}
+.btn{@apply px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition disabled:opacity-40}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
