@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentasi Project 50% — SIMODUL MI Sirojul Huda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @page { size: 16in 9in; margin: 0; }
+    @media print {
+      body { background: white !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      .slide-container { display: block !important; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        max-height: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+    .slide { display: none; }
+    .slide.active { display: flex; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-800 font-sans min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP BAR / CONTROLS (NO PRINT) -->
+  <header class="no-print w-full max-w-6xl mb-3 flex items-center justify-between text-white text-xs px-2">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-800 text-brand-200 border border-brand-700 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> SIMODUL • Project 50%
+      </span>
+      <span class="text-slate-400 hidden sm:inline">Gunakan tombol ◄ ► atau Spasi untuk ganti slide</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="slideIndicator" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 font-mono font-bold">1 / 13</span>
+      <button onclick="toggleNotes()" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="Buka Catatan Pembicara (N)">
+        🎤 Catatan Narasi
+      </button>
+      <button onclick="window.print()" class="px-2.5 py-1 rounded-md bg-emerald-700 hover:bg-emerald-600 text-white font-medium transition" title="Export PDF / Cetak (Cmd+P)">
+        📄 Simpan PDF
+      </button>
+      <button onclick="toggleFullScreen()" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="Layar Penuh (F)">
+        ⛶ Layar Penuh
+      </button>
+    </div>
+  </header>
+
+  <!-- PRESENTATION CONTAINER (16:9 ASPECT RATIO) -->
+  <main id="deck" class="slide-container w-full max-w-6xl aspect-[16/9] bg-white rounded-2xl shadow-2xl overflow-hidden relative border border-slate-700/40 flex flex-col">
+
+    <!-- PROGRESS LINE -->
+    <div class="no-print w-full h-1.5 bg-slate-100">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-brand-600 to-brand-500 transition-all duration-300" style="width: 7.7%;"></div>
+    </div>
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide active flex-1 flex-col justify-between p-10 sm:p-14 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white relative overflow-hidden">
+      <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex items-center justify-between z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur grid place-items-center border border-white/20">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6"/><path d="M8 11h4"/></svg>
+          </div>
+          <div>
+            <span class="text-xs tracking-widest uppercase font-semibold text-brand-200">Sidang Evaluasi Progres 50%</span>
+            <p class="text-sm font-bold text-white">MI SIROJUL HUDA</p>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+          Fase 1: Front-End Ready
+        </span>
+      </div>
+
+      <div class="my-auto z-10">
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          SIMODUL
+        </h1>
+        <p class="text-lg sm:text-2xl font-medium text-emerald-100 mt-2">
+          Sistem Informasi Modul Ajar & Administrasi Guru Berbasis Web
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2 text-xs">
+          <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur border border-white/15">React 18 + Vite</span>
+          <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur border border-white/15">TailwindCSS 3</span>
+          <span class="px-3 py-1 rounded-lg bg-white/10 backdrop-blur border border-white/15">Role-Based Access Control (3 Aktor)</span>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between text-xs sm:text-sm text-emerald-100 z-10">
+        <div>
+          <p class="text-white font-semibold text-base">Fazrul Rohman</p>
+          <p class="text-emerald-200 text-xs">NIM: 2511080029 • Teknik Informatika</p>
+        </div>
+        <div class="text-right">
+          <p class="font-semibold text-white">Tahun Akademik 2026/2027</p>
+          <p class="text-emerald-200 text-xs">Presentasi Kelayakan Sistem</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: LATAR BELAKANG ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-slate-50 text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 01 • Konteks & Urgensi
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">Latar Belakang Permasalahan</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Mengapa SIMODUL krusial bagi tata kelola MI Sirojul Huda?</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 grid place-items-center mb-3 font-bold text-lg">!</div>
+          <h3 class="font-bold text-slate-800 text-base mb-1">Pengelolaan Modul Manual</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Penyusunan dan pengumpulan modul ajar masih tercecer via kertas fisik atau chat WhatsApp, rentan hilang, dan tidak ada repositori terpusat.
+          </p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 grid place-items-center mb-3 font-bold text-lg">⏳</div>
+          <h3 class="font-bold text-slate-800 text-base mb-1">Verifikasi Sulit Dipantau</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Kepala Madrasah kesulitan mengetahui guru mana yang sudah menyusun modul ajar, mana yang perlu revisi, dan capaian target kurikulum.
+          </p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 grid place-items-center mb-3 font-bold text-lg">📁</div>
+          <h3 class="font-bold text-slate-800 text-base mb-1">Beban Administrasi Terpisah</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Data jadwal mengajar, jurnal harian, leger nilai, dan kalender madrasah berada pada dokumen berbeda, menyulitkan rekapitulasi saat akreditasi.
+          </p>
+        </div>
+      </div>
+
+      <div class="p-3.5 bg-brand-50 border border-brand-200 rounded-xl flex items-center justify-between text-xs text-brand-900 font-medium">
+        <span>💡 <b>Solusi yang Dibangun:</b> Platform SIMODUL mengintegrasikan siklus hidup modul ajar dengan administrasi harian madrasah.</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: RUMUSAN MASALAH & TUJUAN ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-white text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 02 • Dasar Perancangan
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">Rumusan Masalah & Tujuan</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Fokus capaian proyek pada fase pengembangan 50%</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+        <!-- Rumusan Masalah -->
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center gap-2 font-bold text-slate-900 text-base border-b border-slate-200 pb-2">
+            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs">Rumusan Masalah</span>
+          </div>
+          <ul class="space-y-2.5 text-xs text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-rose-600">1.</span>
+              <span>Bagaimana merancang sistem penyimpanan dan pengelompokan modul ajar yang terstruktur sesuai mata pelajaran dan tingkat kelas?</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-rose-600">2.</span>
+              <span>Bagaimana merancang alur verifikasi berkas modul dari Guru ke Kepala Madrasah dengan transparansi status (Draft, Diajukan, Disetujui, Revisi)?</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-rose-600">3.</span>
+              <span>Bagaimana memfasilitasi Operator TU dalam mengelola administrasi guru, jadwal, siswa, dan pencetakan rekapitulasi resmi?</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tujuan -->
+        <div class="p-6 rounded-2xl bg-brand-50/60 border border-brand-200 space-y-3">
+          <div class="flex items-center gap-2 font-bold text-brand-950 text-base border-b border-brand-200 pb-2">
+            <span class="px-2 py-0.5 rounded bg-brand-600 text-white text-xs">Tujuan Proyek</span>
+          </div>
+          <ul class="space-y-2.5 text-xs text-brand-900">
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-brand-700">1.</span>
+              <span>Membangun antarmuka Single Page Application (SPA) yang responsif dan cepat menggunakan React 18 dan TailwindCSS 3.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-brand-700">2.</span>
+              <span>Mengimplementasikan Role-Based Access Control (RBAC) 3 peran dengan wewenang yang aman dan terisolasi.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-brand-700">3.</span>
+              <span>Menyelesaikan 100% prototipe interaktif untuk seluruh 8 modul fungsional (M1 hingga M8) yang siap dihubungkan ke backend.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500 italic">
+        * Sesuai dokumen PRD (SOT-01) dan Arsitektur Sistem (SOT-02) MI Sirojul Huda.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: RUANG LINGKUP (8 MODUL) ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-slate-50 text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 03 • Cakupan Sistem
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">Ruang Lingkup 8 Modul (SOT-01)</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Status seluruh modul sistem pada fase evaluasi 50%</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 my-auto text-xs">
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M1 • Autentikasi</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">Login 3 peran, lockout 5x, lupa sandi, timeout 15m, ganti profil.</p>
+        </div>
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M2 • Dasbor Peran</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">Elevated stat cards, widget kalender visual, notifikasi, chart status.</p>
+        </div>
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M3 • Modul Ajar</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">Unggah berkas, edit metadata, hapus draft, pratinjau dokumen M3-05.</p>
+        </div>
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M4 • Guru & Mapel</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">CRUD Guru, Mata Pelajaran, dan Jadwal Mengajar terintegrasi.</p>
+        </div>
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M5 • Pembelajaran</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">Data Siswa, Jurnal Mengajar, Kalkulasi Nilai Akhir otomatis, Kalender.</p>
+        </div>
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M6 • Verifikasi</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">Progress bar, Setujui/Revisi + catatan, riwayat audit, dual authority.</p>
+        </div>
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M7 • Sistem Admin</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">Manajemen user (tambah/hapus akun), audit log, konfigurasi madrasah.</p>
+        </div>
+        <div class="p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-1"><b class="text-brand-900">M8 • Rekap & Cetak</b><span class="text-emerald-600 font-bold">100%</span></div>
+          <p class="text-slate-500 text-[11px]">4 Tab laporan dengan Kop Surat resmi MI Sirojul Huda siap cetak (Print-ready).</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs">
+        <span class="text-slate-600">Target Progres Akademik 50%: <b>Tercapai 100% untuk seluruh antarmuka front-end & logika alur bisnis.</b></span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">56 Modules Built • 0 Error</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: ARSITEKTUR & TEKNOLOGI ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-white text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 04 • Landasan Teknis
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">Arsitektur & Tumpukan Teknologi</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Dirancang modular, terisolasi, dan mudah di-upgrade ke backend</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
+        <!-- Tech Stack -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2">Modern Front-End Stack</h3>
+          <ul class="text-xs space-y-2 text-slate-600">
+            <li><b>React 18.3:</b> Komponen reaktif, hook modular, clean state management.</li>
+            <li><b>Vite 5.4:</b> Instant HMR development & optimized production build.</li>
+            <li><b>TailwindCSS 3.4:</b> Atomic utility classes dengan token warna madrasah.</li>
+            <li><b>React Router 6:</b> Deklaratif SPA routing dengan guard RBAC.</li>
+          </ul>
+        </div>
+
+        <!-- RBAC 3 Aktor -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2">RBAC Matrix (3 Peran)</h3>
+          <ul class="text-xs space-y-2 text-slate-600">
+            <li><span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-800 font-semibold">Guru</span>: Modul Ajar, Jurnal, Nilai, Kalender, Laporan.</li>
+            <li><span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Kepala</span>: Verifikasi Modul, Monitoring Jurnal, Rekap.</li>
+            <li><span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold">Operator</span>: Verifikasi Modul, Guru, Siswa, Jadwal, Akun.</li>
+          </ul>
+        </div>
+
+        <!-- Clean Architecture -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm border-b border-slate-200 pb-2">Modular Source Tree (v0.2)</h3>
+          <p class="text-[11px] text-slate-600 leading-relaxed font-mono">
+            src/<br>
+            ├── components/common/ (CommonUI)<br>
+            ├── pages/guru/ (Dasbor, Jurnal, Nilai)<br>
+            ├── pages/kepala/ (Monitoring, Guru)<br>
+            ├── pages/operator/ (Sistem, Siswa)<br>
+            └── pages/shared/ (Modul, Laporan)
+          </p>
+        </div>
+      </div>
+
+      <div class="p-3 bg-brand-50 border border-brand-200 rounded-xl text-xs text-brand-900">
+        🔒 <b>Keamanan Sesi:</b> Auto-logout 15 menit tanpa aktivitas, penguncian akun setelah 5 kali gagal autentikasi.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: FLOWCHART VERIFIKASI ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-slate-50 text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 05 • Logika Alur Bisnis
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">Alur Siklus Hidup & Verifikasi Modul</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">State transition diagram: Draft → Diajukan → Disetujui / Revisi</p>
+      </div>
+
+      <!-- Diagram Flow -->
+      <div class="my-auto bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-center text-center">
+          
+          <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+            <span class="text-[10px] uppercase font-bold text-slate-500">Tahap 1 • Guru</span>
+            <div class="font-extrabold text-slate-800 text-sm mt-1">Unggah Modul</div>
+            <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 text-slate-700">Status: Draft</span>
+            <p class="text-[10px] text-slate-500 mt-1">Bisa diedit / dihapus</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="text-[10px] uppercase font-bold text-amber-700">Tahap 2 • Pengajuan</span>
+            <div class="font-extrabold text-amber-900 text-sm mt-1">Klik "Ajukan"</div>
+            <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">Status: Diajukan</span>
+            <p class="text-[10px] text-amber-700 mt-1">Notifikasi ke Kepala & TU</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+            <span class="text-[10px] uppercase font-bold text-sky-700">Tahap 3 • Evaluasi</span>
+            <div class="font-extrabold text-sky-900 text-sm mt-1">Verifikasi Modul</div>
+            <span class="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-sky-100 text-sky-800">Cek Dokumen</span>
+            <p class="text-[10px] text-sky-700 mt-1">Kepala / Operator berwenang</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-[10px] uppercase font-bold text-emerald-700">Tahap 4 • Keputusan</span>
+            <div class="font-extrabold text-emerald-900 text-sm mt-1">Setujui / Revisi</div>
+            <div class="mt-2 flex gap-1 justify-center">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800">Disetujui</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-800">Revisi</span>
+            </div>
+            <p class="text-[10px] text-emerald-700 mt-1">Catatan wajib jika revisi</p>
+          </div>
+
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 text-center">
+          🔁 <b>Siklus Revisi:</b> Modul Revisi dikembalikan ke Guru → Guru melengkapi catatan revisi → Ajukan ulang.
+        </div>
+      </div>
+
+      <div class="p-3 bg-brand-50 border border-brand-200 rounded-xl text-xs text-brand-900">
+        ✨ <b>Dual Authority:</b> Operator TU dan Kepala Madrasah sama-sama memiliki hak validasi administratif agar proses tidak terhambat jika kepala berhalangan.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: UI SHOWCASE 1 ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-white text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 06 • Tampilan Antarmuka
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">UI: Login & Dasbor Peran (M1 & M2)</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Desain berstandar modern SaaS dengan palet resmi hijau madrasah</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-auto text-xs">
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center justify-between font-bold text-slate-800 mb-2">
+            <span>Halaman Login Cepat</span>
+            <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-[10px]">M1-01..08</span>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2">
+            <div class="h-6 bg-slate-100 rounded text-[10px] px-2 flex items-center text-slate-400">Username / NUPTK</div>
+            <div class="h-6 bg-slate-100 rounded text-[10px] px-2 flex items-center text-slate-400">Kata Sandi (123456)</div>
+            <div class="pt-2 border-t border-slate-100">
+              <p class="text-[10px] font-semibold text-slate-500 mb-1">Quick-Login Demo Chips:</p>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-semibold text-[10px]">Guru (Siti)</span>
+                <span class="px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-semibold text-[10px]">Kepala (Ahmad)</span>
+                <span class="px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-semibold text-[10px]">Operator (Rizal)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center justify-between font-bold text-slate-800 mb-2">
+            <span>Dasbor & Kalender Akademik</span>
+            <span class="px-2 py-0.5 rounded bg-brand-100 text-brand-700 text-[10px]">M2-01..07</span>
+          </div>
+          <div class="space-y-2">
+            <div class="grid grid-cols-4 gap-1.5 text-center">
+              <div class="p-2 bg-white rounded-lg border border-slate-200"><p class="text-[9px] text-slate-400">Total</p><b class="text-brand-700 text-sm">5</b></div>
+              <div class="p-2 bg-white rounded-lg border border-slate-200"><p class="text-[9px] text-amber-500">Diajukan</p><b class="text-amber-600 text-sm">3</b></div>
+              <div class="p-2 bg-white rounded-lg border border-slate-200"><p class="text-[9px] text-emerald-500">Disetujui</p><b class="text-emerald-600 text-sm">1</b></div>
+              <div class="p-2 bg-white rounded-lg border border-slate-200"><p class="text-[9px] text-rose-500">Revisi</p><b class="text-rose-600 text-sm">1</b></div>
+            </div>
+            <div class="p-2 bg-white rounded-lg border border-slate-200 text-[10px] text-slate-600 flex justify-between items-center">
+              <span>📅 Widget Kalender: <b>November 2026</b></span>
+              <span class="text-brand-700 font-semibold">Semester Ganjil</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500">
+        ✨ <b>Detail Premium:</b> Glassmorphism card, avatar inisial dengan indikator online, and subtle radial ambient glow.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: UI SHOWCASE 2 ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-slate-50 text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 07 • Fitur Inti
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">UI: Manajemen Modul Ajar (M3)</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Penyimpanan, status pulse dot, dan pratinjau dokumen modal</p>
+      </div>
+
+      <div class="my-auto bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <!-- Mock table -->
+        <div class="flex items-center justify-between text-xs pb-2 border-b border-slate-100">
+          <span class="font-bold text-brand-900">Tabel Modul Ajar Guru</span>
+          <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold text-[10px]">Format: PDF, DOCX, PPTX (Maks 10MB)</span>
+        </div>
+
+        <div class="space-y-1.5 text-xs">
+          <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
+            <div>
+              <b class="text-slate-800">Fiqih: Thaharah</b>
+              <p class="text-[10px] text-slate-400">Kelas 4 • Siti Aminah, S.Pd</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Diajukan
+              </span>
+              <span class="px-2 py-0.5 rounded border border-brand-200 text-brand-700 text-[10px]">Pratinjau</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-2 rounded-lg bg-slate-50 border border-slate-100">
+            <div>
+              <b class="text-slate-800">Bahasa Arab: Mufradat</b>
+              <p class="text-[10px] text-rose-600">Catatan revisi: Lengkapi tujuan pembelajaran.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 text-rose-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span> Revisi
+              </span>
+              <span class="px-2 py-0.5 rounded bg-brand-600 text-white text-[10px]">Edit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 bg-brand-50/70 rounded-xl border border-brand-100 text-[11px] text-brand-900 flex items-center justify-between">
+          <span>📄 <b>Pratinjau Dokumen (M3-05):</b> Menampilkan Capaian, Kegiatan, dan Asesmen langsung dari modal tanpa unduh berkas.</span>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500">
+        🛡️ Dilengkapi modal konfirmasi hapus khusus untuk modul berstatus Draft agar berkas penting aman.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: UI SHOWCASE 3 ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-white text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 08 • Fitur Inti
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">UI: Verifikasi & Monitoring (M6)</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Kendali mutu kurikulum madrasah oleh Kepala Sekolah dan Operator</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-auto text-xs">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <b class="text-slate-900 text-sm block">Progres Verifikasi Madrasah</b>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px] font-bold text-brand-900">
+              <span>Kelengkapan Modul Madrasah</span>
+              <span>20% Disetujui</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full bg-brand-600 rounded-full" style="width: 20%;"></div>
+            </div>
+            <div class="flex justify-between text-[10px] text-slate-500 mt-1">
+              <span>1 dari 5 Modul Selesai</span>
+              <span>3 Menunggu Tindakan</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 space-y-1">
+            <span class="font-semibold text-slate-700 text-[11px]">Audit Trail Riwayat Persetujuan:</span>
+            <p class="text-[10px] text-slate-500">Mencatat nama verifikator, stempel waktu, dan catatan perbaikan resmi.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <b class="text-slate-900 text-sm block">Aksi Evaluasi Langsung</b>
+          <div class="space-y-2">
+            <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <b class="text-slate-800">IPAS: Ekosistem</b>
+                <p class="text-[10px] text-slate-400">Budi Santoso, S.Pd</p>
+              </div>
+              <div class="flex gap-1">
+                <span class="px-2 py-1 rounded bg-emerald-600 text-white font-semibold text-[10px]">Setujui</span>
+                <span class="px-2 py-1 rounded border border-rose-200 text-rose-600 font-semibold text-[10px]">Minta Revisi</span>
+              </div>
+            </div>
+
+            <div class="p-2 bg-emerald-50 rounded-lg border border-emerald-200 text-[11px] text-emerald-800">
+              🔔 <b>Toast Feedback:</b> Pop-up dinamis di pojok kanan bawah mengonfirmasi setiap aksi verifikasi.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500">
+        📊 Dilengkapi visualisasi chart batang status modul (Draft, Diajukan, Disetujui, Revisi) di Dasbor Kepala.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 10: UI SHOWCASE 4 ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-slate-50 text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 09 • Fitur Administrasi
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">UI: Administrasi & Laporan Cetak (M8)</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Pengelolaan data master dengan pagination, sort, serta kop surat resmi</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-auto text-xs">
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between font-bold text-slate-800">
+            <span>CRUD Master Data (Guru & Siswa)</span>
+            <span class="px-2 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px]">M4 & M5</span>
+          </div>
+          <ul class="text-[11px] text-slate-600 space-y-1.5">
+            <li>✅ <b>Pencarian Real-Time:</b> Cari nama, NUPTK, atau NISN instan.</li>
+            <li>✅ <b>Pengurutan Kolom (Sort):</b> Klik header untuk sort alfabetis A-Z / Z-A.</li>
+            <li>✅ <b>Pagination Bersih:</b> Pembagian 8-10 baris per halaman agar tidak lag.</li>
+            <li>✅ <b>Kalkulasi Nilai Otomatis:</b> Bobot 20% Harian + 20% Tugas + 30% UTS + 30% UAS.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+          <div class="flex items-center justify-between font-bold text-slate-800">
+            <span>Laporan Rekap Siap Cetak (M8)</span>
+            <span class="px-2 py-0.5 rounded bg-brand-50 text-brand-700 text-[10px]">Print-Ready</span>
+          </div>
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center space-y-1">
+            <p class="font-extrabold text-[11px] text-slate-800 uppercase">KEMENTERIAN AGAMA REPUBLIK INDONESIA</p>
+            <p class="font-bold text-[10px] text-brand-900">MADRASAH IBTIDAIYAH SIROJUL HUDA</p>
+            <p class="text-[9px] text-slate-500">Tersedia 4 Tab: Rekapitulasi Modul • Jurnal • Leger Nilai • Tenaga Pendidik</p>
+          </div>
+          <p class="text-[11px] text-slate-600">
+            🖨️ Mendukung tombol <b>Cetak Laporan</b> yang memformat dokumen standar akreditasi via browser print preview.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-slate-500">
+        ⚙️ Fitur Sistem Operator (M7) mencakup manajemen tambah/hapus pengguna dan peninjauan riwayat log aktivitas.
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 11: PROGRESS & RENCANA ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-white text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 10 • Evaluasi Capaian
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">Capaian 50% & Roadmap Fase 2</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Rencana kelanjutan menuju implementasi produksi penuh (100%)</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto text-xs">
+        <!-- Sudah Selesai -->
+        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+          <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+            <b class="text-emerald-950 text-sm">Fase 1 (Front-End) • SELESAI ✅</b>
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold text-[10px]">100% SOT-01</span>
+          </div>
+          <ul class="space-y-2 text-emerald-900 text-[11px]">
+            <li>✔ Arsitektur SPA React-Vite + Tailwind modular (v0.2).</li>
+            <li>✔ RBAC 3 Aktor (Guru, Kepala, Operator TU).</li>
+            <li>✔ Seluruh 8 modul fungsional (M1 - M8) interaktif.</li>
+            <li>✔ Desain premium (ambient glow, pulse dot, stat cards, toast).</li>
+            <li>✔ Lulus uji build produksi tanpa error (56 modules).</li>
+          </ul>
+        </div>
+
+        <!-- Rencana Fase 2 -->
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <b class="text-slate-900 text-sm">Fase 2 (Backend & Database) • ROADMAP 🚀</b>
+            <span class="px-2 py-0.5 rounded bg-brand-700 text-white font-bold text-[10px]">Menuju 100%</span>
+          </div>
+          <ul class="space-y-2 text-slate-700 text-[11px]">
+            <li>🔜 <b>RESTful API:</b> Node.js (Express) atau Laravel REST API.</li>
+            <li>🔜 <b>Database Nyata:</b> MySQL / PostgreSQL untuk relasi data.</li>
+            <li>🔜 <b>Autentikasi Aman:</b> JWT Token + hashing sandi bcrypt.</li>
+            <li>🔜 <b>Cloud Storage:</b> Penyimpanan berkas PDF/DOCX riil ke server/S3.</li>
+            <li>🔜 <b>Ekspor Dokumen:</b> Ekspor rekapitulasi ke Excel (.xlsx) & PDF asli.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-3 bg-brand-50 border border-brand-200 rounded-xl flex items-center justify-between text-xs text-brand-900 font-medium">
+        <span>🎯 <b>Kesimpulan Evaluasi:</b> Fondasi antarmuka dan alur bisnis telah tervalidasi 100%, siap untuk integrasi API backend.</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 12: SKENARIO DEMO ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-12 bg-slate-50 text-slate-800">
+      <div>
+        <div class="flex items-center gap-2 text-brand-700 text-xs font-bold uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-brand-600"></span> 11 • Demonstrasi Langsung
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mt-1">Skenario Demo Sistem (Live Demo)</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mt-1">Panduan simulasi interaktif saat demonstrasi di hadapan penguji</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto text-xs">
+        <div class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="w-7 h-7 rounded-lg bg-brand-100 text-brand-800 font-bold grid place-items-center">1</div>
+          <b class="text-slate-900 block text-sm">Skenario Guru</b>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            1. Login sebagai Guru (Siti Aminah).<br>
+            2. Lihat statistik modul & kalender.<br>
+            3. Masuk menu Modul Ajar.<br>
+            4. Klik <b>"Ajukan"</b> pada modul Draft.<br>
+            5. Amati toast notifikasi berhasil.
+          </p>
+        </div>
+
+        <div class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-bold grid place-items-center">2</div>
+          <b class="text-slate-900 block text-sm">Skenario Kepala</b>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            1. Beralih login ke Kepala Madrasah.<br>
+            2. Cek lonceng notifikasi modul masuk.<br>
+            3. Buka menu <b>Verifikasi Modul</b>.<br>
+            4. Buka Pratinjau dokumen (M3-05).<br>
+            5. Klik <b>"Setujui"</b> atau <b>"Minta Revisi"</b>.
+          </p>
+        </div>
+
+        <div class="p-4 bg-white rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="w-7 h-7 rounded-lg bg-sky-100 text-sky-800 font-bold grid place-items-center">3</div>
+          <b class="text-slate-900 block text-sm">Skenario Operator TU</b>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            1. Login sebagai Operator (Rizal).<br>
+            2. Demonstrasikan menu Verifikasi Modul.<br>
+            3. Peragakan CRUD Guru & Siswa.<br>
+            4. Tunjukkan fitur sort & pagination.<br>
+            5. Buka <b>Laporan Rekap</b> & print view.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between p-3 bg-brand-900 text-white rounded-xl text-xs">
+        <span>🌐 <b>Sistem Aktif di:</b> http://localhost:5173</span>
+        <span class="text-emerald-300 font-medium">Buka tab baru untuk menjalankan simulasi</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 13: PENUTUP ==================== -->
+    <section class="slide flex-1 flex-col justify-between p-10 sm:p-14 bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white relative overflow-hidden">
+      <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="flex items-center gap-2 text-emerald-200 text-xs font-bold uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> 12 • Penutup
+      </div>
+
+      <div class="my-auto z-10 space-y-4">
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Terima Kasih</h2>
+        <p class="text-base sm:text-xl text-emerald-100 max-w-2xl leading-relaxed">
+          SIMODUL siap mewujudkan digitalisasi tata kelola kurikulum dan modul ajar yang transparan, rapi, dan akuntabel di MI Sirojul Huda.
+        </p>
+        <div class="pt-4 flex flex-wrap gap-3 text-xs">
+          <div class="px-3.5 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20">
+            <span class="text-emerald-200 block text-[10px]">Pengembang</span>
+            <b class="text-white text-sm">Fazrul Rohman</b>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20">
+            <span class="text-emerald-200 block text-[10px]">Nomor Induk Mahasiswa</span>
+            <b class="text-white text-sm">2511080029</b>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20">
+            <span class="text-emerald-200 block text-[10px]">Institusi</span>
+            <b class="text-white text-sm">MI Sirojul Huda</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-white/15 flex items-center justify-between text-xs text-emerald-200 z-10">
+        <span>Sesi Tanya Jawab, Kritik, dan Masukan</span>
+        <span>SIMODUL • Proyek Evaluasi 50%</span>
+      </div>
+    </section>
+
+    <!-- FOOTER NAV BUTTONS INSIDE DECK (NO PRINT) -->
+    <div class="no-print absolute bottom-3 right-4 flex items-center gap-2 z-30">
+      <button onclick="prevSlide()" class="w-8 h-8 rounded-lg bg-black/30 hover:bg-black/50 text-white backdrop-blur grid place-items-center text-sm transition" title="Slide Sebelumnya (◄)">◄</button>
+      <button onclick="nextSlide()" class="w-8 h-8 rounded-lg bg-black/30 hover:bg-black/50 text-white backdrop-blur grid place-items-center text-sm transition" title="Slide Selanjutnya (►)">►</button>
+    </div>
+
+  </main>
+
+  <!-- PRESENTER NOTES MODAL / DRAWER (NO PRINT) -->
+  <aside id="notesPanel" class="no-print w-full max-w-6xl mt-3 p-4 bg-slate-800 rounded-xl text-slate-200 text-xs border border-slate-700 hidden">
+    <div class="flex items-center justify-between border-b border-slate-700 pb-2 mb-2">
+      <div class="flex items-center gap-2 font-bold text-emerald-400">
+        <span>🎤 Naskah Pembicara (Presenter Script)</span>
+        <span id="notesSlideNumber" class="text-slate-400 font-normal">Slide 1</span>
+      </div>
+      <button onclick="toggleNotes()" class="text-slate-400 hover:text-white">✕ Tutup</button>
+    </div>
+    <p id="notesContent" class="leading-relaxed text-slate-300 font-sans"></p>
+  </aside>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    let current = 0;
+
+    const notes = [
+      // 1
+      "Selamat pagi/siang Bapak/Ibu. Perkenalkan saya Fazrul Rohman, NIM 2511080029. Pada kesempatan ini saya akan mempresentasikan progres 50% proyek saya, yaitu SIMODUL — Sistem Informasi Modul Ajar dan Administrasi Guru untuk MI Sirojul Huda.",
+      // 2
+      "Latar belakang proyek ini berawal dari kendala nyata di MI Sirojul Huda: modul ajar guru masih dikelola manual lewat kertas fisik atau file WhatsApp yang berserakan. Kepala madrasah kesulitan memantau kelengkapan kurikulum, dan administrasi sekolah belum terintegrasi.",
+      // 3
+      "Rumusan masalah yang saya angkat mencakup: pengelolaan repositori digital modul, alur verifikasi transparan guru-kepala, dan kemudahan operator TU dalam administrasi. Tujuannya membangun aplikasi web SPA berbasis React dengan RBAC 3 peran yang solid.",
+      // 4
+      "Pada fase 50% ini, seluruh 8 modul utama (M1 hingga M8) telah berhasil diimplementasikan secara front-end interaktif. Mulai dari login, dasbor peran, modul ajar, guru/mapel, pembelajaran, verifikasi kepala, sistem TU, hingga laporan rekap cetak.",
+      // 5
+      "Teknologi yang digunakan adalah React 18, Vite 5, TailwindCSS 3, dan React Router 6. Sistem menerapkan Role-Based Access Control ketat dengan struktur folder modular v0.2, proteksi session timeout 15 menit, dan lockout akun setelah 5 kali gagal login.",
+      // 6
+      "Ini adalah alur inti sistem. Guru membuat modul dengan status Draft, lalu mengajukannya ke verifikator. Sistem mengirimkan notifikasi ke Kepala Madrasah dan Operator TU. Verifikator dapat menyetujui langsung atau meminta revisi dengan catatan yang wajib diisi.",
+      // 7
+      "Berikut tampilan Login dan Dasbor. Halaman login dilengkapi quick-login demo chips agar penguji mudah berganti peran. Dasbor menampilkan elevated stat cards, grafik progres, dan widget kalender akademik visual dengan penanda agenda madrasah.",
+      // 8
+      "Ini antarmuka Modul Ajar. Setiap modul memiliki status badge dengan animasi pulse dot. Guru dapat melihat pratinjau dokumen capaian/kegiatan/asesmen secara instan melalui modal M3-05 tanpa perlu mengunduh file.",
+      // 9
+      "Halaman Verifikasi Modul dapat diakses oleh Kepala Sekolah dan Operator TU. Terdapat progress bar persentase kelengkapan madrasah, tombol Setujui/Revisi instan, audit trail riwayat persetujuan, dan toast notification interaktif.",
+      // 10
+      "Pada sisi administrasi, Operator TU dapat mengelola data guru dan siswa dengan fitur pencarian instan, sorting kolom tabel, dan pagination. Halaman Laporan Rekap (M8) menyediakan 4 tab rekapitulasi lengkap dengan Kop Surat resmi yang siap dicetak ke printer atau PDF.",
+      // 11
+      "Sebagai evaluasi capaian, fase 1 (Front-End) telah 100% selesai dan lulus build produksi. Roadmap fase 2 selanjutnya adalah membangun RESTful API backend, database MySQL, autentikasi JWT, dan penyimpanan berkas fisik ke cloud storage.",
+      // 12
+      "Sekarang saya akan mendemonstrasikan sistem secara langsung di browser: simulasi guru mengajukan modul, kepala memverifikasi dan menyetujui, serta operator mengelola data administrasi dan mencetak laporan.",
+      // 13
+      "Demikian presentasi proyek 50% SIMODUL dari saya, Fazrul Rohman. Semoga sistem ini memberikan dampak nyata bagi efisiensi administrasi di MI Sirojul Huda. Saya sangat terbuka untuk sesi tanya jawab dan masukan dari Bapak/Ibu penguji. Terima kasih."
+    ];
+
+    function showSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      current = idx;
+
+      slides.forEach((s, i) => {
+        s.classList.toggle('active', i === current);
+      });
+
+      document.getElementById('slideIndicator').innerText = `${current + 1} / ${total}`;
+      document.getElementById('progressBar').style.width = `${((current + 1) / total) * 100}%`;
+      document.getElementById('notesSlideNumber').innerText = `Slide ${current + 1} dari ${total}`;
+      document.getElementById('notesContent').innerText = notes[current] || "";
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    function toggleNotes() {
+      const p = document.getElementById('notesPanel');
+      p.classList.toggle('hidden');
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.getElementById('deck').requestFullscreen().catch(err => {
+          alert(`Error fullscreen: ${err.message}`);
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullScreen();
+      } else if (e.key.toLowerCase() === 'n' || e.key.toLowerCase() === 'p') {
+        toggleNotes();
+      }
+    });
+
+    // Inisialisasi slide pertama
+    showSlide(0);
+  </script>
+</body>
+</html>
+

@@ -1,5 +1,8 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-body{@apply bg-slate-50 text-slate-800 antialiased}
-.glass{@apply bg-white/70 backdrop-blur border border-white/60 shadow-lg shadow-emerald-900/5 rounded-2xl}
-.btn{@apply px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition disabled:opacity-40}
+body{@apply bg-slate-50 text-slate-800 antialiased;background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(16,185,129,0.07),transparent)}
+.glass{@apply bg-white/75 backdrop-blur border border-white/70 shadow-xl rounded-2xl ring-1 ring-white/80}
+.card-stat{@apply glass p-5 hover:-translate-y-0.5 hover:shadow-2xl transition-all duration-200 cursor-default}
+.btn{@apply px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 active:scale-95 transition disabled:opacity-40}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.4)}}
+.dot-pulse{animation:pulse-dot 1.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

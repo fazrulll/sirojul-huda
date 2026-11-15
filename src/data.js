@@ -1,7 +1,13 @@
 // Data dummy. Ganti dengan API pada fase backend (lihat docs/SOT-02).
 const A=["operator","kepala","guru"];
-export const users={operator:{name:"Rizal Hakim",role:"operator",label:"Operator TU"},kepala:{name:"H. Ahmad Fauzi, S.Pd.I",role:"kepala",label:"Kepala Madrasah"},guru:{name:"Siti Aminah, S.Pd",role:"guru",label:"Guru"}};
-export const nav=[["/","Dasbor","M2",A],["/modul","Modul Ajar","M3",A],["/monitoring","Verifikasi Modul","M6",["kepala"]],["/mapel","Mata Pelajaran","M4",A],["/guru","Data Guru","M4",["operator","kepala"]],["/jadwal","Jadwal Mengajar","M4",["operator","guru"]],["/siswa","Data Siswa","M5",["operator"]],["/jurnal","Jurnal Mengajar","M5",["guru","kepala"]],["/nilai","Nilai","M5",["guru"]],["/kalender","Kalender Akademik","M5",A],["/sistem","Sistem","M7",["operator"]],["/profil","Profil dan Sandi","M1",A]];
+export const users={
+  operator:{name:"Rizal Hakim",role:"operator",label:"Operator TU"},
+  kepala:{name:"H. Ahmad Fauzi, S.Pd.I",role:"kepala",label:"Kepala Madrasah"},
+  guru:{name:"Siti Aminah, S.Pd",role:"guru",label:"Guru PAI"},
+  budi:{name:"Budi Santoso, S.Pd",role:"guru",label:"Guru Matematika"},
+  umi:{name:"Umi Kulsum, S.Pd.I",role:"guru",label:"Guru Bahasa Arab"}
+};
+export const nav=[["/","Dasbor","M2",A],["/modul","Modul Ajar","M3",A],["/monitoring","Verifikasi Modul","M6",["kepala","operator"]],["/mapel","Mata Pelajaran","M4",A],["/guru","Data Guru","M4",["operator","kepala"]],["/jadwal","Jadwal Mengajar","M4",["operator","guru"]],["/siswa","Data Siswa","M5",["operator"]],["/jurnal","Jurnal Mengajar","M5",["guru","kepala"]],["/nilai","Nilai","M5",["guru"]],["/kalender","Kalender Akademik","M5",A],["/laporan","Laporan Rekap","M8",A],["/sistem","Sistem","M7",["operator"]],["/profil","Profil dan Sandi","M1",A]];
 export const modulesInit=[
 {id:1,judul:"Fiqih: Thaharah",mapel:"Fiqih",kelas:"4",guru:"Siti Aminah, S.Pd",ta:"2026/2027",status:"Diajukan",file:"fiqih-thaharah.pdf",tujuan:"Ada",materi:"Ada",asesmen:"Ada"},
 {id:2,judul:"Matematika: Pecahan",mapel:"Matematika",kelas:"5",guru:"Budi Santoso, S.Pd",ta:"2026/2027",status:"Disetujui",file:"matematika-pecahan.docx",tujuan:"Ada",materi:"Ada",asesmen:"Ada"},
