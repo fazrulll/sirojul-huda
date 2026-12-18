@@ -1,0 +1,14 @@
+# Blokir eksekusi skrip di folder penyimpanan dokumen unggahan
+<FilesMatch "\.(?i:php|phtml|phar|php[0-9]|sh|cgi|pl|py)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+Options -Indexes

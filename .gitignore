@@ -1,4 +1,14 @@
 node_modules/
 dist/
 Archive.zip
+dist.zip
 .DS_Store
+.env
+.env.local
+.env*
+!.env.example
+.vercel
+.netlify
+uploads/*
+!uploads/.htaccess
+!uploads/.gitkeep

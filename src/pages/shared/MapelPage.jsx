@@ -1,47 +1,75 @@
 import { useState } from "react";
-import { Head, Th, Modal, inp, sm } from "../../components/common/CommonUI.jsx";
-import { crudConfig, mapelInit } from "../../data.js";
+import { Head, Th, Modal, inp, sm, ConfirmModal, toast } from "../../components/common/CommonUI.jsx";
+import { crudConfig, mapelInit, guruInit } from "../../data.js";
+import { api } from "../../services/api.js";
 
-export function MapelPage() {
+export function MapelPage({ user, rows = mapelInit, setRows, gurus = guruInit, addLog }) {
   const cfg = crudConfig.mapel;
-  const [rows, setRows] = useState(() => mapelInit.map(x => ({ ...x })));
+  const canEdit = !user || user.role !== "guru";
+  const [localRows, setLocalRows] = useState(() => rows.map(x => ({ ...x })));
+  const data = setRows ? rows : localRows;
+  const updateData = setRows || setLocalRows;
+
   const [q, setQ] = useState(""), [modal, setModal] = useState(null), [form, setForm] = useState({});
+  const [confirmDel, setConfirmDel] = useState(null);
   const cols = cfg.cols;
 
   const openAdd = () => { const empty = {}; cols.forEach(([key]) => empty[key] = ""); setForm(empty); setModal("add") };
   const openEdit = row => { const d = {}; cols.forEach(([key]) => d[key] = row[key] ?? ""); setForm({ ...d, _id: row.id }); setModal("edit") };
-  const del = id => { if (window.confirm("Yakin ingin menghapus mata pelajaran ini?")) setRows(rows.filter(r => r.id !== id)) };
-  const saveForm = () => {
-    if (modal === "add") { setRows([{ id: Date.now(), ...form }, ...rows]) }
-    else { setRows(rows.map(r => r.id === form._id ? { ...r, ...form } : r)) }
+  const doDel = async () => {
+    const r = data.find(x => x.id === confirmDel);
+    try { await api.deleteMapel(confirmDel); } catch {}
+    updateData(data.filter(x => x.id !== confirmDel));
+    setConfirmDel(null);
+    toast(`Mapel "${r?.nama || ""}" dihapus`, "warn");
+    if (addLog) addLog("Hapus mapel", "Mata Pelajaran");
+  };
+  const saveForm = async e => {
+    e.preventDefault();
+    if (!String(form.kode || "").trim() || !String(form.nama || "").trim()) return toast("Kode dan nama mapel wajib diisi", "error");
+    const clean = { ...form, kode: form.kode.trim().toUpperCase(), nama: form.nama.trim() };
+    if (modal === "add") {
+      let saved = { id: Date.now(), ...clean };
+      try { saved = await api.createMapel(clean, gurus); } catch (err) { if (err?.status === 409 || err?.code === "23505") return toast("Kode mapel sudah terdaftar", "error"); }
+      updateData([saved, ...data]); toast("Mata pelajaran ditambahkan", "success"); if (addLog) addLog("Tambah mapel", "Mata Pelajaran");
+    } else {
+      let saved = { ...clean, id: clean._id };
+      try { saved = await api.updateMapel(clean._id, clean, gurus); } catch (err) { if (err?.status === 409 || err?.code === "23505") return toast("Kode mapel sudah dipakai", "error"); }
+      updateData(data.map(r => r.id === clean._id ? { ...r, ...saved } : r)); toast("Mata pelajaran diperbarui", "success"); if (addLog) addLog("Edit mapel", "Mata Pelajaran");
+    }
     setModal(null);
   };
-  const filtered = rows.filter(r => cols.some(([key]) => String(r[key]).toLowerCase().includes(q.toLowerCase())));
+  const filtered = data.filter(r => cols.some(([key]) => String(r[key] || "").toLowerCase().includes(q.toLowerCase())));
 
   return <div>
-    <Head t="Master Mata Pelajaran" f={cfg.f}><button className="btn" onClick={openAdd}>Tambah mapel</button></Head>
+    <Head t="Master Mata Pelajaran">{canEdit && <button className="btn" onClick={openAdd}>Tambah mapel</button>}</Head>
     <input className={inp + " max-w-xs mb-4"} placeholder="Cari kode atau nama mapel" value={q} onChange={e => setQ(e.target.value)} />
-    <div className="glass overflow-x-auto"><table className="w-full text-sm"><Th c={[...cols.map(([, l]) => l), "Aksi"]} /><tbody>
-      {filtered.map(r => <tr key={r.id} className="border-b border-slate-50 hover:bg-brand-50/50">
+    <div className="card overflow-x-auto"><table className="w-full text-sm"><Th c={canEdit ? [...cols.map(([, l]) => l), "Aksi"] : cols.map(([, l]) => l)} /><tbody>
+      {filtered.map(r => <tr key={r.id} className="border-b border-slate-50 hover:bg-slate-50">
         {cols.map(([key]) => <td key={key} className="px-4 py-3">{r[key]}</td>)}
-        <td className="px-4 py-3 flex flex-wrap gap-1.5"><button className={sm} onClick={() => openEdit(r)}>Edit</button><button className={sm} onClick={() => del(r.id)}>Hapus</button></td>
+        {canEdit && <td className="px-4 py-3"><div className="flex flex-wrap gap-1.5"><button className={sm} onClick={() => openEdit(r)}>Edit</button><button className={sm + " !text-rose-600 !border-rose-100 hover:!bg-rose-50"} onClick={() => setConfirmDel(r.id)}>Hapus</button></div></td>}
       </tr>)}
-      {!filtered.length && <tr><td colSpan={cols.length + 1} className="px-4 py-10 text-center text-slate-400">Tidak ada mapel ditemukan.</td></tr>}
+      {!filtered.length && <tr><td colSpan={cols.length + (canEdit ? 1 : 0)} className="px-4 py-10 text-center text-slate-400">Tidak ada mapel ditemukan.</td></tr>}
     </tbody></table></div>
-    {modal && <Modal>
-      <h3 className="font-semibold">{modal === "add" ? "Tambah Mata Pelajaran" : "Edit Mata Pelajaran"}</h3>
+
+    {canEdit && confirmDel && <ConfirmModal msg="Mata pelajaran yang dihapus tidak dapat dikembalikan." onOk={doDel} onCancel={() => setConfirmDel(null)} />}
+
+    {canEdit && modal && <Modal><form onSubmit={saveForm} className="space-y-3">
+      <h3 className="font-semibold text-slate-800">{modal === "add" ? "Tambah Mata Pelajaran" : "Edit Mata Pelajaran"}</h3>
       {cols.map(([key, label]) => <div key={key}>
         <label className="text-xs text-slate-500">{label}</label>
-        {cfg.opts[key] ? <select className={inp} value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })}>
+        {cfg.opts[key] ? <select required className={inp} value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })}>
           <option value="">Pilih {label}</option>
           {cfg.opts[key].map(o => <option key={o}>{o}</option>)}
-        </select> : <input className={inp} value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })} placeholder={`Masukkan ${label}`} />}
+        </select> : key === "guru" ? <>
+          <input list="daftar-guru-mapel" required className={inp} value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })} placeholder="Pilih atau ketik guru pengampu" />
+          <datalist id="daftar-guru-mapel">{gurus.map(g => <option key={g.id} value={g.nama} />)}</datalist>
+        </> : <input required className={inp} value={form[key] || ""} onChange={e => setForm({ ...form, [key]: e.target.value })} placeholder={`Masukkan ${label}`} />}
       </div>)}
       <div className="flex justify-end gap-2 pt-2">
-        <button className={sm} onClick={() => setModal(null)}>Batal</button>
-        <button className="btn" onClick={saveForm}>Simpan</button>
+        <button type="button" className={sm} onClick={() => setModal(null)}>Batal</button>
+        <button type="submit" className="btn">Simpan</button>
       </div>
-    </Modal>}
+    </form></Modal>}
   </div>;
 }
-

@@ -1,0 +1,12 @@
+node_modules
+dist
+.git
+.vercel
+.netlify
+netlify.toml
+.env*
+.DS_Store
+Archive.zip
+dist.zip
+presentasi.html
+docs
