@@ -8,16 +8,6 @@ Sistem Informasi Penyimpanan Modul Ajar dan Administrasi Guru MI Sirojul Huda be
 - **Database:** MySQL / MariaDB (`simodul_db`, 14 tabel relasional + hash sandi bcrypt)
 - **Penyimpanan Berkas:** Folder lokal `uploads/` (PDF, DOCX, PPTX maks 10 MB)
 
-## Cara Menjalankan (XAMPP Lokal)
-1. Letakkan folder proyek ini di direktori `htdocs/sirojul-huda` milik XAMPP, lalu nyalakan **Apache** dan **MySQL**.
-2. Buka `http://localhost/phpmyadmin`, kemudian impor file `database/simodul_mysql.sql` untuk membuat database `simodul_db` beserta data awal (seed).
-3. Verifikasi API PHP berjalan dengan membuka `http://localhost/sirojul-huda/api/health.php` (pastikan `"ready": true`).
-4. Salin `.env.example` menjadi `.env` (opsional, default memakai proxy `/api`).
-5. Jalankan frontend Vite:
-   ```bash
-   npm install
-   npm run dev
-   ```
 6. Buka `http://localhost:5173`. Pastikan indikator pojok kiri bawah sidebar bertuliskan **MySQL Aktif**.
 
 ## Akun Demo (Sandi: `123456`)
